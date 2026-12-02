@@ -16,15 +16,14 @@ const nextConfig: NextConfig = {
     "@aws-sdk/s3-request-presigner",
   ],
 
-  // Allow images served from the object-storage bucket (RustFS). The gallery
-  // uses `unoptimized` so remotePatterns isn't strictly required, but it's
-  // set correctly in case optimization is toggled on later.
-  // Host from your share URL: rustfs-dkgj.srv1865422.hstgr.cloud
+  // Allow images served from the object-storage bucket (RustFS).
+  // Host from your share URL: rustfs-iwwt.srv1948665.hstgr.cloud
   // Parveen Singh blog reference images (Azure roadmap): parveensingh.com
   // Unsplash CDN for free stock photos used as post covers: images.unsplash.com
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.srv1865422.hstgr.cloud" },
+      { protocol: "https", hostname: "**.srv1948665.hstgr.cloud" },
       { protocol: "https", hostname: "images.credly.com" },
       { protocol: "https", hostname: "parveensingh.com" },
       { protocol: "https", hostname: "images.unsplash.com" },

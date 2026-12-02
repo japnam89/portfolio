@@ -1,19 +1,25 @@
 import Link from "next/link";
 import Image from "next/image";
 import LocalizedText from "@/components/LocalizedText";
+import { listPhotoKeys, presignGet } from "@/lib/system-storage";
 
-// Home page ("/"). Server component: fetches one feature photo from the
-// existing /api/photos route so the hero always shows a live bucket image.
+export const dynamic = "force-dynamic";
+
+// Home page ("/"). Only the first photo is needed for the hero; avoid calling
+// our own API route, which lists and signs every photo for the gallery.
 async function getFeaturePhoto(): Promise<string | null> {
+  const demoPhoto = process.env.DEMO_PHOTO_URLS?.split(",")[0]?.trim();
+  if (demoPhoto) return demoPhoto;
+
+  if (!process.env.RUSTFS_ACCESS_KEY || !process.env.RUSTFS_SECRET_KEY) {
+    return null;
+  }
+
   try {
-    const res = await fetch(
-      new URL("/api/photos", process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:3000").toString(),
-      { cache: "no-store" },
-    );
-    if (!res.ok) return null;
-    const data = (await res.json()) as { photos?: { key: string; src: string }[] };
-    return data.photos?.[0]?.src ?? null;
-  } catch {
+    const [key] = await listPhotoKeys();
+    return key ? await presignGet(key) : null;
+  } catch (error) {
+    console.error("[home] failed to load featured photo:", error);
     return null;
   }
 }
@@ -75,7 +81,6 @@ export default async function Home() {
                 src={feature}
                 alt="Featured photography by Japnam Singh"
                 fill
-                unoptimized
                 priority
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover"
