@@ -23,7 +23,11 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.srv1865422.hstgr.cloud" },
-      { protocol: "https", hostname: "**.srv1948665.hstgr.cloud" },
+      {
+        protocol: "https",
+        hostname: "rustfs-iwwt.srv1948665.hstgr.cloud",
+        pathname: "/photos/**",
+      },
       { protocol: "https", hostname: "images.credly.com" },
       { protocol: "https", hostname: "parveensingh.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
