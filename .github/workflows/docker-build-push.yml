@@ -33,27 +33,28 @@ env:
 
 jobs:
   build-and-push:
+    name: Build and publish portfolio image
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Check out the portfolio source
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up QEMU
+      - name: Enable QEMU for Docker builds
         uses: docker/setup-qemu-action@v3
 
-      - name: Set up Docker Buildx
+      - name: Configure Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Log in to GHCR
+      - name: Authenticate to GitHub Container Registry
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Docker metadata
+      - name: Generate image tags and OCI labels
         id: meta
         uses: docker/metadata-action@v5
         with:
@@ -62,7 +63,16 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,prefix=,format=short
 
-      - name: Build and push
+      - name: Show image destination and generated tags
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          echo "Image: $IMAGE"
+          echo "Commit: $GITHUB_SHA"
+          echo "Tags to publish:"
+          printf '%s\n' "$TAGS"
+
+      - name: Build the Docker image and publish it to GHCR
         uses: docker/build-push-action@v5
         with:
           context: .
@@ -72,3 +82,6 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Verify the published image manifest
+        run: docker buildx imagetools inspect "$IMAGE:$(git rev-parse --short "$GITHUB_SHA")"
