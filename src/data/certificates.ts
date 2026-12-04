@@ -23,7 +23,7 @@ export const certificates: Certificate[] = [
     name: "Agentic AI Business Solutions Architect",
     issuer: "Microsoft",
     year: "2026",
-    link: "https://learn.microsoft.com/en-us/users/japnamsingh-7668/credentials/certification/agentic-ai-business-solutions-architect?tab=credentials-tab",
+    link: "https://learn.microsoft.com/en-us/users/japnamsingh-7668/credentials/certification/agentic-ai-business-solutions-architect?source=docs&tab=credentials-tab",
     translations: {
       hi: { name: "एजेंटिक AI बिज़नेस सॉल्यूशंस आर्किटेक्ट" },
       pa: { name: "ਏਜੰਟਿਕ AI ਬਿਜ਼ਨਸ ਸੋਲਿਊਸ਼ਨਜ਼ ਆਰਕੀਟੈਕਟ" },
