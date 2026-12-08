@@ -9,17 +9,6 @@ export type Project = {
   link?: string; // optional URL to the live project or repo
 };
 
-// This is YOUR content. Edit this array to add/remove projects.
-// Each project is just a plain object (a "data model").
-// The pages read from here, so you never touch the page code to update content.
-
-export type Project = {
-  title: string;
-  description: string;
-  tags: string[];
-  link?: string; // optional URL to the live project or repo
-};
-
 export const projects: Project[] = [
   {
     title: "Personal Portfolio",
@@ -54,18 +43,6 @@ export const projects: Project[] = [
     link: "https://github.com/japnam89/SystemCleaner",
   },
 ];
-
-export const skills = [
-  "Azure Architecture",
-  "Cloud & Infrastructure (IaC)",
-  "Node.js / TypeScript",
-  "React / Next.js",
-  "Kubernetes (AKS)",
-  "DevOps & CI/CD",
-  "Solution Design",
-  "10+ Years Software Engineering",
-];
-
 
 export const skills = [
   "Azure Architecture",
