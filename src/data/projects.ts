@@ -24,29 +24,6 @@ export const projects: Project[] = [
     tags: ["Next.js", "React", "TypeScript", "Node.js"],
   },
   {
-    title: "Azure Landing Zone",
-    category: "Cloud architecture",
-    description:
-      "Designed and deployed a secure, multi-subscription Azure landing zone using Terraform and Azure Policy — baseline networking, identity, and guardrails for the whole org.",
-    highlights: [
-      "Established networking and identity baselines across subscriptions",
-      "Used Terraform and Azure Policy to define infrastructure and guardrails",
-    ],
-    tags: ["Azure", "Terraform", "Azure Policy", "IaC"],
-  },
-  {
-    title: "Event-Driven Microservices",
-    category: "Platform engineering",
-    description:
-      "Led a platform team building event-driven microservices on Azure Kubernetes Service with Service Bus and API Management, cutting deploy times and improving reliability.",
-    highlights: [
-      "Built event-driven services on Azure Kubernetes Service",
-      "Used Service Bus for messaging and API Management for service access",
-      "Focused on faster deployments and improved platform reliability",
-    ],
-    tags: ["AKS", "Kubernetes", "Node.js", "Service Bus"],
-  },
-  {
     title: "Receipt Scanner",
     category: "Automation",
     description:

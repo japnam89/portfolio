@@ -93,7 +93,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/40 bg-gradient-to-b from-white/80 to-white/50 backdrop-blur-xl">
+    <header className="site-header sticky top-0 z-50 border-b backdrop-blur-xl">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
         <div className="flex items-center gap-2">
           <Link
@@ -137,7 +137,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-1 text-sm font-medium text-zinc-600 md:flex">
+        <ul className="hidden items-center gap-1 text-sm font-medium text-zinc-600 lg:flex">
           {links.slice(0, 2).map((link) => (
             <li key={link.href}>
               <Link
@@ -230,7 +230,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link
             href="/contact"
             className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-700"
@@ -244,7 +244,7 @@ export default function Navbar() {
           type="button"
           aria-label={t("Toggle menu")}
           aria-expanded={open}
-          className="rounded-md p-2 text-zinc-700 transition-colors hover:bg-zinc-900/5 md:hidden"
+          className="rounded-md p-2 text-zinc-700 transition-colors hover:bg-zinc-900/5 lg:hidden"
           onClick={() => setOpen((v) => !v)}
         >
           <svg
@@ -274,7 +274,7 @@ export default function Navbar() {
 
       {/* Mobile dropdown panel (no social links — footer holds those) */}
       {open && (
-        <div className="border-t border-white/40 bg-white/95 px-6 py-4 md:hidden">
+        <div className="border-t border-white/40 bg-white/95 px-6 py-4 lg:hidden">
           <ul className="flex flex-col gap-1 text-sm font-medium text-zinc-700">
             {links.slice(0, 2).map((link) => (
               <li key={link.href}>

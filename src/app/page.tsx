@@ -86,7 +86,7 @@ export default async function Home() {
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-100 via-indigo-100 to-fuchsia-100 text-zinc-400">
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-fuchsia-950 text-slate-300">
                 <LocalizedText text="Featured photo" />
               </div>
             )}
