@@ -19,6 +19,13 @@ npm run lint     # eslint
 npm run start    # serve the production build
 ```
 
+## Design and project content
+
+The site uses a dark, Material Design-inspired theme across its pages. Shared
+theme styles are in `src/app/globals.css`. The `/projects` page is data-driven:
+edit `src/data/projects.ts` to update project categories, descriptions,
+highlights, technology tags, and optional links.
+
 ## Contact form email (optional)
 
 The form works out of the box (it logs messages to the server console).
@@ -143,10 +150,10 @@ src/
     contact/page.tsx    # Contact form (/contact)  -> "use client"
     api/contact/route.ts# Node.js backend (POST /api/contact)
     layout.tsx          # Navbar + Footer + metadata
-    globals.css         # styles + entrance animation + dark hero
+    globals.css         # shared dark theme and styles
   components/
     Navbar.tsx
     Footer.tsx
   data/
-    projects.ts         # EDIT THIS: your projects & skills
+    projects.ts         # EDIT THIS: project details and skills
 ```
