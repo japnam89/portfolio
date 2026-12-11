@@ -22,6 +22,7 @@ export const projects: Project[] = [
       "Contact form backed by a Node.js API route and Resend",
     ],
     tags: ["Next.js", "React", "TypeScript", "Node.js"],
+    link: "https://github.com/japnam89/portfolio",
   },
   {
     title: "Receipt Scanner",
