@@ -1,4 +1,5 @@
 # My Portfolio
+[GitHub Repository](https://github.com/japnam89/portfolio)
 
 A personal developer portfolio built with **Next.js (App Router)**, **React**,
 **TypeScript**, and **Tailwind CSS**. It includes a working **Node.js API route**
@@ -36,16 +37,6 @@ To send real email:
 3. Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`
 4. Restart `npm run dev`
 
-## Deploy to Vercel
-
-```bash
-npx vercel         # first time: log in, then deploy
-npx vercel --prod  # production
-```
-
-Add `RESEND_API_KEY` and `CONTACT_TO_EMAIL` as Environment Variables in the
-Vercel project settings.
-
 ## Deploy to a Node host
 
 ### Option A — Node.js hosting (recommended; contact form works)
@@ -58,18 +49,6 @@ Vercel project settings.
    `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`
 5. The host sets `PORT` and `HOST` for you — `npm run start` (which runs
    `next start`) picks them up automatically. Done.
-
-### Option B — shared / "Website" hosting (static FTP upload)
-
-Shared hosting has no Node runtime, so export a static site:
-
-1. Open `next.config.ts` and uncomment `output: "export",`
-2. Run `npm run build` — this generates an `out/` folder
-3. Upload the **contents of `out/`** to `public_html/` via FTP (FileZilla)
-
-> ⚠️ On static hosting the contact **API route won't run** (no server). The form
-> still submits client-side but email sending needs the Node backend — use
-> Option A if you want the contact form to actually email you.
 
 ## Publish a blog post (via API)
 
